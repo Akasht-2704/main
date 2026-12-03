@@ -45,7 +45,7 @@ require dirname(__DIR__) . '/includes/header.php';
       <div class="page-hero__inner">
         <p class="eyebrow">Product check</p>
         <h1>Product details</h1>
-        <p>Scanned code lookup — no login, no points. Read-only verification.</p>
+        
       </div>
     </header>
 
