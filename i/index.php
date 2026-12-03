@@ -3,7 +3,7 @@ require_once dirname(__DIR__) . '/config.php';
 require_once dirname(__DIR__) . '/includes/panel.php';
 
 $q = isset($_GET['q']) ? txp_normalize_q($_GET['q']) : '';
-$clientCode = $q !== '' ? txp_client_code_from_q($q) : '';
+$manufacturerCode = $q !== '' ? txp_manufacturer_code_from_q($q) : '';
 
 $result = null;
 $product = null;
@@ -58,8 +58,8 @@ require dirname(__DIR__) . '/includes/header.php';
             <?php if ($q !== ''): ?>
               <p class="verify-card__meta">Code: <code><?php echo htmlspecialchars($q, ENT_QUOTES, 'UTF-8'); ?></code></p>
             <?php endif; ?>
-            <?php if ($clientCode !== ''): ?>
-              <p class="verify-card__meta">Client code: <code><?php echo htmlspecialchars($clientCode, ENT_QUOTES, 'UTF-8'); ?></code></p>
+            <?php if ($manufacturerCode !== ''): ?>
+              <p class="verify-card__meta">Manufacturer code: <code><?php echo htmlspecialchars($manufacturerCode, ENT_QUOTES, 'UTF-8'); ?></code></p>
             <?php endif; ?>
           </article>
         <?php elseif ($product): ?>

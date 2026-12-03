@@ -10,35 +10,33 @@ function txp_normalize_q($q)
 }
 
 /**
- * Extract client_code from QR / q value.
- * Default QR: [mfg 3][client 3][...] → e.g. M67C67... → C67
+ * Extract manufacturer_code from QR / q value (first 3 chars).
+ * Current print: M67 + couponCode → M67
  */
-function txp_client_code_from_q($q)
+function txp_manufacturer_code_from_q($q)
 {
     $q = strtoupper(txp_normalize_q($q));
-    $mfgLen = defined('QR_MFG_CODE_LEN') ? (int) QR_MFG_CODE_LEN : 3;
-    $clientLen = defined('QR_CLIENT_CODE_LEN') ? (int) QR_CLIENT_CODE_LEN : 3;
-    $need = $mfgLen + $clientLen;
-    if ($q === '' || strlen($q) < $need) {
+    $len = defined('QR_MFG_CODE_LEN') ? (int) QR_MFG_CODE_LEN : 3;
+    if ($q === '' || strlen($q) < $len) {
         return '';
     }
-    return substr($q, $mfgLen, $clientLen);
+    return substr($q, 0, $len);
 }
 
 /**
- * Resolve client-panel base URL for a client_code.
+ * Resolve client-panel base URL for a manufacturer_code.
  */
-function txp_panel_base_url($clientCode)
+function txp_panel_base_url($manufacturerCode)
 {
-    global $client_panels;
-    if (!is_array($client_panels) || $clientCode === '') {
+    global $manufacturer_panels;
+    if (!is_array($manufacturer_panels) || $manufacturerCode === '') {
         return '';
     }
-    $key = strtoupper($clientCode);
-    if (empty($client_panels[$key])) {
+    $key = strtoupper($manufacturerCode);
+    if (empty($manufacturer_panels[$key])) {
         return '';
     }
-    return rtrim((string) $client_panels[$key], '/');
+    return rtrim((string) $manufacturer_panels[$key], '/');
 }
 
 /**
@@ -53,10 +51,10 @@ function txp_fetch_product_by_qr($q)
         return ['ok' => false, 'http' => 0, 'body' => null, 'error' => 'Missing QR code'];
     }
 
-    $clientCode = txp_client_code_from_q($q);
-    $base = txp_panel_base_url($clientCode);
+    $mfgCode = txp_manufacturer_code_from_q($q);
+    $base = txp_panel_base_url($mfgCode);
     if ($base === '') {
-        return ['ok' => false, 'http' => 0, 'body' => null, 'error' => 'Unknown client code'];
+        return ['ok' => false, 'http' => 0, 'body' => null, 'error' => 'Unknown manufacturer code'];
     }
 
     $path = defined('PANEL_PRODUCT_API_PATH') ? PANEL_PRODUCT_API_PATH : '/api/public/product-by-qr';
