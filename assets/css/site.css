@@ -562,6 +562,96 @@ a {
   font-weight: 700;
 }
 
+/* —— /i product verify —— */
+.verify-card {
+  max-width: 40rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.6rem 1.45rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.verify-card--error {
+  border-color: rgba(180, 50, 50, 0.25);
+}
+
+.verify-card__status {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+}
+
+.verify-card__status--invalid,
+.verify-card__status--inactive {
+  color: #a33;
+}
+
+.verify-card h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.025em;
+}
+
+.verify-card__note {
+  margin: 0 0 1.1rem;
+  color: var(--ink-soft);
+}
+
+.verify-card__meta {
+  margin: 0.4rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.verify-card__meta code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+  word-break: break-all;
+}
+
+.verify-fields {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.verify-fields > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.verify-fields dt {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.verify-fields dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.verify-help {
+  margin: 1.5rem 0 0;
+  color: var(--ink-soft);
+}
+
+.verify-help a {
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
 /* —— Contact page —— */
 .contact-page {
   padding: 2.5rem 0 4.5rem;

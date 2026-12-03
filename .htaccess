@@ -18,6 +18,7 @@ DirectoryIndex index.php
   RewriteRule ^about/?$ about.php [L]
   RewriteRule ^tutorial/?$ tutorial.php [L]
   RewriteRule ^delete-data/?$ delete-data.php [L]
+  RewriteRule ^i/?$ i/index.php [L,QSA]
 
   # Legacy .html
   RewriteRule ^index\.html$ / [R=301,L]
